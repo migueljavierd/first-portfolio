@@ -15,7 +15,7 @@ export function Services() {
           {services.map((service, index) => (
             <article
               key={service.title}
-              className="border-t border-line pt-6"
+              className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md"
             >
               <p className="text-[11px] font-medium tracking-[0.16em] text-accent">
                 {String(index + 1).padStart(2, '0')}

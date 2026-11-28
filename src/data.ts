@@ -18,6 +18,13 @@ export type Service = {
   examples: string[]
 }
 
+export type Project = {
+  title: string
+  period: string
+  summary: string
+  highlights: string[]
+}
+
 export type ExperienceItem = {
   company: string
   role: string
@@ -45,31 +52,33 @@ export const assets = {
 }
 
 export const profile = {
-  name: 'Miguel Dela Rosa',
-  role: 'Executive Assistant & Executive Partner',
+  name: 'Miguel Javier Dela Rosa',
+  role: 'Executive Assistant | Business Operations',
   email: 'migueljavierd@gmail.com',
-  location: 'Bulacan, NCR, Philippines',
+  location: 'Baliwag, Bulacan, Philippines',
   education: {
     school: 'Far Eastern University',
     degree: "Bachelor's Degree, Nursing",
+    period: '2007 – 2011',
   },
-  community: 'JCI member',
+  community: 'Junior Chamber International (JCI) member',
 }
 
 export const navItems: NavItem[] = [
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
+  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
   { id: 'tools', label: 'Tools' },
   { id: 'contact', label: 'Contact' },
 ]
 
 export const hero = {
-  titleBefore: 'Executive support that keeps the ',
-  titleAccent: 'details',
-  titleAfter: ' moving.',
+  titleBefore: 'Executive support and business operations, ',
+  titleAccent: 'with AI',
+  titleAfter: ' in the loop.',
   intro:
-    "I'm Miguel Dela Rosa. For more than six years, I've supported U.S.-based entrepreneurs and executives with the calendars, properties, pipelines, and reports that keep a business running.",
+    "I'm Miguel Javier Dela Rosa. For more than six years at Athena, I've supported U.S.-based executives and entrepreneurs across real estate, venture capital, and business services — combining executive administration, research, reporting, and stakeholder coordination with hands-on AI-assisted development and workflow automation.",
   primaryCta: 'Contact Me',
   secondaryCta: 'Download Résumé',
 }
@@ -78,22 +87,22 @@ export const heroStats: Stat[] = [
   {
     value: '6+ years',
     label: 'Executive support',
-    detail: 'Entrepreneurs and executives across industries',
+    detail: 'At Athena, across real estate, venture capital, and business services',
   },
   {
-    value: '5',
-    label: 'U.S.-based clients',
-    detail: 'Supported throughout my Executive Assistance tenure',
+    value: '4',
+    label: 'Properties managed',
+    detail: 'P&L reporting, payments, vendors, and tax calculations',
   },
   {
-    value: 'End-to-end',
-    label: 'Operational support',
-    detail: 'Administration, property, research, CRM, and reporting',
+    value: '20+',
+    label: 'Monthly bookings',
+    detail: 'Per short-term rental property, with minimal supervision',
   },
 ]
 
 export const sections: Record<
-  'about' | 'services' | 'experience' | 'tools' | 'contact',
+  'about' | 'services' | 'projects' | 'experience' | 'tools' | 'contact',
   SectionContent
 > = {
   about: {
@@ -106,24 +115,31 @@ export const sections: Record<
     label: 'Services',
     title: 'Support built around what executives actually need.',
     intro:
-      'I work across the details that keep a business moving. From the executive calendar to the property schedule, the sales pipeline, and the monthly report.',
+      'I work across the details that keep a business moving — from the executive calendar to the property schedule, the sales pipeline, and the monthly report.',
+  },
+  projects: {
+    index: '03',
+    label: 'Projects',
+    title: 'AI-assisted software, built with human oversight.',
+    intro:
+      'Independent projects applying AI to practical business challenges, with a focus on structured implementation, agent coordination, testing, and review.',
   },
   experience: {
-    index: '03',
+    index: '04',
     label: 'Experience',
     title: 'Six years in executive support, built on operational experience.',
     intro:
-      'Before moving into executive support, I spent five years in reporting, analysis, and service operations. The foundation for how I organize work today.',
+      'Before moving into executive support, I spent five years in reporting, analysis, and service operations — the foundation for how I organize work today.',
   },
   tools: {
-    index: '04',
+    index: '05',
     label: 'Tools',
     title: 'The systems behind the work.',
     intro:
-      'A practical toolkit for executive administration, property operations, business development, and reporting.',
+      'A practical toolkit for executive administration, property operations, business development, reporting, and AI-assisted development.',
   },
   contact: {
-    index: '05',
+    index: '06',
     label: 'Contact',
     title: 'Let’s talk about how I can support you.',
   },
@@ -131,15 +147,15 @@ export const sections: Record<
 
 export const about = {
   paragraphs: [
-    "I'm an executive assistant and executive partner based in Bulacan, Philippines. I've spent more than six years supporting entrepreneurs and executives across real estate, operations, and business development.",
-    "My work covers executive administration, property and rental operations, research, CRM management, and reporting. I'm comfortable moving between an inbox, a rental schedule, a sales pipeline, and a KPI report in the same day keeping the details straight so the people I support can focus on the bigger picture.",
-    "Outside of work, I'm an active member of JCI, an international nonprofit focused on leadership and community impact. I also enjoy gaming, graphic design, and entrepreneurship; interests that keep me curious, adaptable, and comfortable taking ownership.",
+    "I'm an executive assistant and business operations professional based in Baliwag, Bulacan, Philippines. For more than six years at Athena, I've supported U.S.-based executives and entrepreneurs across real estate, venture capital, and business services.",
+    "My work spans executive administration, property and rental operations, research, CRM management, business reporting, and stakeholder coordination. I'm comfortable moving between an inbox, a rental schedule, a sales pipeline, and a KPI report in the same day.",
+    "I'm also applying AI to practical business challenges through independent software projects — with a focus on structured implementation, agent coordination, testing, and human oversight. Outside of work, I'm a member of Junior Chamber International (JCI), an international nonprofit focused on leadership and community impact.",
   ],
   details: [
     { label: 'Based in', value: profile.location },
     {
       label: 'Education',
-      value: `${profile.education.school} — ${profile.education.degree}`,
+      value: `${profile.education.school} — ${profile.education.degree} (${profile.education.period})`,
     },
     {
       label: 'Community',
@@ -147,7 +163,8 @@ export const about = {
     },
     {
       label: 'Focus',
-      value: 'Executive support, property operations, research, CRM, and reporting',
+      value:
+        'Executive support, property operations, research, CRM, reporting, and AI-assisted workflow automation',
     },
   ],
 }
@@ -171,8 +188,8 @@ export const services: Service[] = [
     examples: [
       'Reservation and booking coordination',
       'Guest and tenant communication',
-      'Cleaning schedules and maintenance follow-through',
-      'Vendor relationships and property projects',
+      'Cleaning schedules, maintenance, and vendor coordination',
+      'P&L reporting, payments, and tax calculations',
     ],
   },
   {
@@ -183,7 +200,7 @@ export const services: Service[] = [
       'Property research and comparative market analyses',
       'Skip tracing, outbound prospecting, and seller qualification',
       'CRM management across Salesforce, HubSpot, Podio, and REI BlackBook',
-      'Lead generation with ZoomInfo and LinkedIn Sales Navigator',
+      'Lead generation with ZoomInfo, LinkedIn Sales Navigator, PropStream, and NNRMLS',
       'Investor relations and investment opportunity tracking',
     ],
   },
@@ -196,6 +213,40 @@ export const services: Service[] = [
       'Financial analysis and operational reporting',
       'Root-cause analysis of recurring service issues',
       'Workflow improvements, documentation, and team coaching',
+      'AI-assisted workflow design and automation',
+    ],
+  },
+]
+
+export const projects: Project[] = [
+  {
+    title: 'Point-of-Sale & Business Management App',
+    period: '2026 – Present',
+    summary:
+      'Desktop and mobile POS system for sales, inventory, ingredient consumption, food waste, and business reporting.',
+    highlights: [
+      'Overseeing system requirements, feature development, testing, and integration',
+      'Using AI-assisted development tools with human oversight',
+    ],
+  },
+  {
+    title: 'Agents Lobby | Multi-Agent AI Workspace',
+    period: '2026 – Present',
+    summary:
+      'Workspace where AI agents collaborate on project planning, software development, code review, and quality assurance.',
+    highlights: [
+      'Multi-agent orchestration and coordination',
+      'Structured implementation and regression testing',
+    ],
+  },
+  {
+    title: 'AI Executive Assistant Dashboard',
+    period: '2026 – Present',
+    summary:
+      'AI-powered dashboard for email management, calendar coordination, follow-ups, and daily executive briefings.',
+    highlights: [
+      'Human-in-the-loop oversight',
+      'Email, calendar, and follow-up automation',
     ],
   },
 ]
@@ -203,14 +254,14 @@ export const services: Service[] = [
 export const experience: ExperienceItem[] = [
   {
     company: 'Athena',
-    role: 'Executive Partner',
+    role: 'Executive Assistant',
     period: 'Jul 2020 – Sep 2026',
     summary:
-      'Supported four U.S.-based clients across executive administration, real estate operations, business development, and reporting.',
+      'Supported U.S.-based executives and entrepreneurs across real estate, venture capital, and business services.',
     highlights: [
-      'Managed complex calendars, inboxes, travel, executive correspondence, and stakeholder relationships.',
-      'Ran day-to-day operations for a U.S. real estate entrepreneur across short-term rentals and long-term properties, including reservations, guest and tenant communication, cleaning schedules, maintenance, and vendors.',
-      'Supported business development and investor relations using Salesforce, HubSpot, ZoomInfo, and LinkedIn Sales Navigator, and prepared KPI reports, executive presentations, and financial analyses.',
+      'Property Operations & Financial Administration: Managed two short-term and two long-term rentals plus two additional short-term rentals across California, Nevada, and Ohio; handled 20+ monthly bookings per property; managed P&L reporting for four properties; oversaw payments, procurement, utilities, and quarterly property taxes; coordinated cleaning, maintenance, pest control, and vendors; recovered vendor refunds and identified payment discrepancies; assisted in hiring three executive assistants for rental operations in Bali, Taiwan, and Japan.',
+      'Executive Business & Data Assistant: Prepared weekly and monthly performance reports and client-facing KPI presentations; maintained HubSpot and Salesforce records; conducted prospect research and lead generation with ZoomInfo and LinkedIn Sales Navigator.',
+      'Executive Assistant | Venture Capital Partner: Managed complex calendars, inbox communications, meetings, and travel across time zones; drafted executive correspondence and professional bios; maintained CRM contacts and supported investor relations, deal flow, and financial analysis.',
     ],
   },
   {
@@ -220,44 +271,67 @@ export const experience: ExperienceItem[] = [
     summary:
       'Supported a U.S. real estate investor with acquisition research, lead management, and outbound marketing.',
     highlights: [
-      'Researched acquisition opportunities through property research, comparative market analyses, skip tracing, and seller qualification.',
-      'Managed Podio and REI BlackBook pipelines, including prospect records, lead imports and exports, and follow-up processes.',
-      'Ran outbound calling, SMS, and email campaigns using Mailchimp, Constant Contact, and EZTexting, and supported property marketing and website management.',
+      'Researched U.S. real estate acquisitions through comparative market analysis, skip tracing, outbound prospecting, and seller qualification.',
+      'Sourced leads using PropStream and NNRMLS; maintained Podio and REI BlackBook pipelines and workflows.',
+      'Supported property management, listing promotion, multichannel lead nurturing, investor-facing websites, and domain administration.',
     ],
   },
   {
     company: 'TELUS',
-    role: 'Subject Matter Expert | Backup Business Analyst | Sales POC',
+    role: 'Subject Matter Expert / Backup Business Analyst / Sales POC',
     period: 'May 2017 – Jun 2019',
     summary:
       'Combined operational reporting, service analysis, and frontline support for a customer service team.',
     highlights: [
-      'Built operational reports and performance trackers in Google Sheets and Microsoft Excel for productivity, customer satisfaction, compliance, escalations, and KPIs.',
-      'Analyzed service trends and escalation patterns to recommend process improvements and support management decisions.',
-      'Handled complex escalations, coached frontline agents, supported new-hire onboarding, and coordinated special projects and sales initiatives.',
+      'Led operational reporting in Google Sheets and Excel, tracking customer satisfaction, productivity, compliance, escalations, and KPIs.',
+      'Developed monitoring reports, streamlined call-listening requests, and delivered goodwill credit versus system error analysis that informed a policy change aimed at improving ROI.',
+      'Managed SharePoint resources, supported onboarding and training, handled complex escalations, and served as point of contact for sales initiatives.',
     ],
   },
   {
     company: 'Convergys',
-    role: 'Subject Matter Expert | Data Analyst | Employee Rewards POC',
+    role: 'Subject Matter Expert / Data Analyst / Employee Rewards POC',
     period: 'Feb 2012 – May 2015',
     summary:
       'Focused on performance reporting, root-cause analysis, and employee recognition in a service operations environment.',
     highlights: [
-      'Managed KPI reporting and analysis of repeat-call metrics (R3, R7, R30), average handle time, agent tenure, and productivity trends.',
-      'Led root-cause analysis through call listening, performance reviews, and reporting to reduce repeat calls and improve service quality.',
-      'Supported escalations, real-time performance monitoring, SharePoint management, and employee recognition programs.',
+      'Reported to the Senior Operations Manager; tracked repeat-call KPIs and analyzed average handle time, agent tenure, projections, and performance trends.',
+      'Conducted root-cause reviews, coordinated call deep dives, and managed SharePoint resources, monthly employee recognition, and supervisory escalations.',
     ],
   },
 ]
 
 export const toolGroups: ToolGroup[] = [
   {
-    title: 'Executive & Collaboration',
-    tools: ['Google Suite', 'Slack', 'Asana', 'AI tools'],
+    title: 'AI & Agentic Development',
+    tools: [
+      'Google Antigravity',
+      'OpenCode Desktop',
+      'Claude Desktop',
+      'ChatGPT Desktop',
+      'OpenAI GPT',
+      'Anthropic Claude',
+      'GLM',
+      'Xiaomi MiMo',
+      'Prompt and context management',
+      'Multi-agent orchestration',
+    ],
   },
   {
-    title: 'CRM & Sales',
+    title: 'Reporting & Operations',
+    tools: [
+      'Excel',
+      'Google Sheets',
+      'Looker',
+      'Google Slides',
+      'Google Workspace',
+      'SharePoint',
+      'Slack',
+      'Asana',
+    ],
+  },
+  {
+    title: 'CRM & Digital',
     tools: [
       'Salesforce',
       'HubSpot',
@@ -265,15 +339,27 @@ export const toolGroups: ToolGroup[] = [
       'LinkedIn Sales Navigator',
       'Podio',
       'REI BlackBook',
+      'PropStream',
+      'Adobe Photoshop',
+      'Carrot',
+      'Mailchimp',
     ],
   },
   {
-    title: 'Data & Reporting',
-    tools: ['Looker', 'Microsoft Excel', 'Google Sheets'],
-  },
-  {
-    title: 'Outreach & Creative',
-    tools: ['Mailchimp', 'Constant Contact', 'EZTexting', 'Adobe Photoshop'],
+    title: 'Automation & Engineering',
+    tools: [
+      'Python',
+      'Playwright',
+      'Workflow design',
+      'Code review and regression testing',
+      'Git / GitHub',
+      'Node.js',
+      'PostgreSQL',
+      'SQLite',
+      'Supabase',
+      'Render',
+      'Cloudflare Pages',
+    ],
   },
 ]
 

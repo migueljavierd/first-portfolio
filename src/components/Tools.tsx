@@ -17,9 +17,14 @@ export function Tools() {
               <h3 className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
                 {group.title}
               </h3>
-              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {group.tools.map((tool) => (
-                  <li key={tool}>{tool}</li>
+                  <li
+                    key={tool}
+                    className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted"
+                  >
+                    {tool}
+                  </li>
                 ))}
               </ul>
             </div>

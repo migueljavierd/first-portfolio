@@ -28,14 +28,14 @@ export function Contact() {
           </div>
 
           <div className="lg:pt-14">
-            <dl className="border-t border-line">
-              <div className="border-b border-line py-4">
+            <dl className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+              <div className="border-b border-border py-4 first:pt-0">
                 <dt className="text-[10px] font-medium uppercase tracking-[0.16em] text-accent">
                   {contact.emailLabel}
                 </dt>
                 <dd className="mt-1.5 text-sm">
                   <a
-                    className="break-all text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent"
+                    className="break-all text-ink underline decoration-border underline-offset-4 transition-colors hover:text-primary"
                     href={`mailto:${profile.email}`}
                   >
                     {profile.email}
@@ -43,20 +43,20 @@ export function Contact() {
                 </dd>
               </div>
 
-              <div className="border-b border-line py-4">
+              <div className="border-b border-border py-4">
                 <dt className="text-[10px] font-medium uppercase tracking-[0.16em] text-accent">
                   {contact.locationLabel}
                 </dt>
                 <dd className="mt-1.5 text-sm text-ink">{profile.location}</dd>
               </div>
 
-              <div className="border-b border-line py-4">
+              <div className="py-4 last:pb-0">
                 <dt className="text-[10px] font-medium uppercase tracking-[0.16em] text-accent">
                   {contact.resumeLabel}
                 </dt>
                 <dd className="mt-1.5 text-sm">
                   <a
-                    className="inline-flex items-center gap-2 text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent"
+                    className="inline-flex items-center gap-2 text-ink underline decoration-border underline-offset-4 transition-colors hover:text-primary"
                     download={assets.resumeFileName}
                     href={assets.resume}
                   >

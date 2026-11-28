@@ -4,6 +4,7 @@ import { Experience } from './components/Experience'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
+import { Projects } from './components/Projects'
 import { Services } from './components/Services'
 import { Tools } from './components/Tools'
 
@@ -23,6 +24,7 @@ function App() {
         <Hero />
         <About />
         <Services />
+        <Projects />
         <Experience />
         <Tools />
         <Contact />

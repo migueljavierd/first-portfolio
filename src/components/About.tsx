@@ -15,11 +15,11 @@ export function About() {
           </div>
 
           <aside aria-label="Professional details">
-            <dl className="border-t border-line">
+            <dl className="rounded-2xl border border-border bg-card p-6 shadow-sm">
               {about.details.map((detail) => (
                 <div
                   key={detail.label}
-                  className="border-b border-line py-4"
+                  className="border-b border-border py-4 first:pt-0 last:border-b-0 last:pb-0"
                 >
                   <dt className="text-[10px] font-medium uppercase tracking-[0.16em] text-accent">
                     {detail.label}

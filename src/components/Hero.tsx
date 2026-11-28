@@ -27,14 +27,14 @@ export function Hero() {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
-                className="group inline-flex items-center justify-center gap-2 rounded-sm bg-ink px-5 py-3 text-sm font-medium text-bg transition-colors hover:bg-accent"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-medium text-bg shadow-sm transition-all hover:bg-accent hover:shadow-md"
                 href={`mailto:${profile.email}`}
               >
                 {hero.primaryCta}
                 <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" />
               </a>
               <a
-                className="group inline-flex items-center justify-center gap-2 rounded-sm border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-surface"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-medium text-ink shadow-sm transition-all hover:border-ink hover:bg-surface"
                 download={assets.resumeFileName}
                 href={assets.resume}
               >
@@ -47,7 +47,7 @@ export function Hero() {
           <div className="mx-auto w-44 sm:w-52 lg:mx-0 lg:w-full lg:max-w-[260px]">
             <img
               alt={`Portrait of ${profile.name}`}
-              className="aspect-square w-full rounded-full border border-line bg-surface object-cover"
+              className="aspect-square w-full rounded-full border border-border bg-card object-cover shadow-sm"
               decoding="async"
               height="828"
               src={assets.portrait}
