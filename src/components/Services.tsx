@@ -1,0 +1,49 @@
+import { sections, services } from '../data'
+import { SectionHeading } from './SectionHeading'
+
+export function Services() {
+  return (
+    <section
+      aria-labelledby="services-heading"
+      className="scroll-mt-24 border-t border-line"
+      id="services"
+    >
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+        <SectionHeading {...sections.services} headingId="services-heading" />
+
+        <div className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:gap-x-16 lg:gap-y-12">
+          {services.map((service, index) => (
+            <article
+              key={service.title}
+              className="border-t border-line pt-6"
+            >
+              <p className="text-[11px] font-medium tracking-[0.16em] text-accent">
+                {String(index + 1).padStart(2, '0')}
+              </p>
+              <h3 className="mt-3 font-serif text-xl leading-tight text-ink sm:text-2xl">
+                {service.title}
+              </h3>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+                {service.summary}
+              </p>
+              <ul className="mt-5 max-w-md space-y-2.5">
+                {service.examples.map((example) => (
+                  <li
+                    key={example}
+                    className="flex gap-3 text-sm leading-relaxed text-muted"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.7em] h-px w-3 shrink-0 bg-accent"
+                    />
+                    <span>{example}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
