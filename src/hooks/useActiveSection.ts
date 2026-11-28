@@ -5,6 +5,16 @@ export function useActiveSection(ids: readonly string[]): string {
 
   useEffect(() => {
     const updateActiveSection = () => {
+      const documentHeight = document.documentElement.scrollHeight
+      const viewportBottom = window.scrollY + window.innerHeight
+
+      // The final section is short enough that the page cannot always scroll
+      // far enough for its top to cross the usual threshold.
+      if (documentHeight - viewportBottom < 100) {
+        setActiveSection(ids[ids.length - 1] ?? '')
+        return
+      }
+
       const offset = window.scrollY + 100
       let current = ''
 
