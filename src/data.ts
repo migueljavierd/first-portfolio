@@ -75,10 +75,10 @@ export const navItems: NavItem[] = [
 
 export const hero = {
   titleBefore: 'Executive support and business operations, ',
-  titleAccent: 'with AI',
-  titleAfter: ' in the loop.',
+  titleAccent: 'organized',
+  titleAfter: ' and reliable.',
   intro:
-    "I'm Miguel Javier Dela Rosa. For more than six years at Athena, I've supported U.S.-based executives and entrepreneurs across real estate, venture capital, and business services — combining executive administration, research, reporting, and stakeholder coordination with hands-on AI-assisted development and workflow automation.",
+    "I'm Miguel Javier Dela Rosa. For more than six years at Athena, I've supported U.S.-based executives and entrepreneurs across real estate, venture capital, and business services — combining executive administration, research, reporting, and stakeholder coordination. I'm also self-learning AI and building small projects to automate workflows and improve reporting.",
   primaryCta: 'Contact Me',
   secondaryCta: 'Download Résumé',
 }
@@ -122,7 +122,7 @@ export const sections: Record<
     label: 'Projects',
     title: 'AI-assisted software, built with human oversight.',
     intro:
-      'Independent projects applying AI to practical business challenges, with a focus on structured implementation, agent coordination, testing, and review.',
+      'Independent projects I am building while self-learning AI, focused on practical business use and human oversight.',
   },
   experience: {
     index: '04',
@@ -149,7 +149,7 @@ export const about = {
   paragraphs: [
     "I'm an executive assistant and business operations professional based in Baliwag, Bulacan, Philippines. For more than six years at Athena, I've supported U.S.-based executives and entrepreneurs across real estate, venture capital, and business services.",
     "My work spans executive administration, property and rental operations, research, CRM management, business reporting, and stakeholder coordination. I'm comfortable moving between an inbox, a rental schedule, a sales pipeline, and a KPI report in the same day.",
-    "I'm also applying AI to practical business challenges through independent software projects — with a focus on structured implementation, agent coordination, testing, and human oversight. Outside of work, I'm a member of Junior Chamber International (JCI), an international nonprofit focused on leadership and community impact.",
+    "I'm also self-learning AI and building small projects to automate workflows and improve reporting, with a focus on practical, human-in-the-loop use. Outside of work, I'm a member of Junior Chamber International (JCI), an international nonprofit focused on leadership and community impact.",
   ],
   details: [
     { label: 'Based in', value: profile.location },
@@ -213,7 +213,7 @@ export const services: Service[] = [
       'Financial analysis and operational reporting',
       'Root-cause analysis of recurring service issues',
       'Workflow improvements, documentation, and team coaching',
-      'AI-assisted workflow design and automation',
+      'Exploring AI-assisted workflow automation',
     ],
   },
 ]
@@ -303,7 +303,7 @@ export const experience: ExperienceItem[] = [
 
 export const toolGroups: ToolGroup[] = [
   {
-    title: 'AI & Agentic Development',
+    title: 'AI & Learning',
     tools: [
       'Google Antigravity',
       'OpenCode Desktop',
