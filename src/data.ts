@@ -74,7 +74,7 @@ export const navItems: NavItem[] = [
 ]
 
 export const hero = {
-  titleBefore: 'Executive support and business operations, ',
+  titleBefore: 'Executive support and business operations that stay ',
   titleAccent: 'organized',
   titleAfter: ' and reliable.',
   intro:
@@ -164,7 +164,7 @@ export const about = {
     {
       label: 'Focus',
       value:
-        'Executive support, property operations, research, CRM, reporting, and AI-assisted workflow automation',
+        'Executive support, property operations, research, CRM, reporting, and exploring AI automation',
     },
   ],
 }
