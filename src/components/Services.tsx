@@ -8,7 +8,7 @@ export function Services() {
       className="scroll-mt-24 border-t border-line"
       id="services"
     >
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-28">
         <SectionHeading {...sections.services} headingId="services-heading" />
 
         <div className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:gap-x-16 lg:gap-y-12">

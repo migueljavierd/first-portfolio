@@ -76,7 +76,7 @@ export function ThemeToggle() {
   return (
     <div
       aria-label="Color theme"
-      className="inline-flex items-center gap-0.5 rounded-full border border-line bg-surface p-0.5"
+      className="inline-flex items-center gap-0.5 rounded-full border border-line bg-surface p-1"
       role="group"
     >
       {themeOptions.map((option) => {
@@ -87,7 +87,7 @@ export function ThemeToggle() {
           <button
             key={value}
             aria-pressed={isActive}
-            className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
+            className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
               isActive
                 ? 'bg-ink text-bg'
                 : 'text-muted hover:text-ink'

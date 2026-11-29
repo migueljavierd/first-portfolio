@@ -45,7 +45,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-line bg-bg/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 lg:h-20 lg:px-10">
         <a
-          className="flex flex-col leading-none"
+          className="flex flex-col leading-none py-1.5"
           href="#top"
         >
           <span className="font-serif text-lg tracking-tight text-ink sm:text-xl">
@@ -87,7 +87,7 @@ export function Navbar() {
             aria-controls="mobile-navigation"
             aria-expanded={isMenuOpen}
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink md:hidden"
             onClick={() => setIsMenuOpen((open) => !open)}
             type="button"
           >

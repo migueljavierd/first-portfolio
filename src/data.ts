@@ -259,7 +259,11 @@ export const experience: ExperienceItem[] = [
     summary:
       'Supported U.S.-based executives and entrepreneurs across real estate, venture capital, and business services.',
     highlights: [
-      'Property Operations & Financial Administration: Managed two short-term and two long-term rentals plus two additional short-term rentals across California, Nevada, and Ohio; handled 20+ monthly bookings per property; managed P&L reporting for four properties; oversaw payments, procurement, utilities, and quarterly property taxes; coordinated cleaning, maintenance, pest control, and vendors; recovered vendor refunds and identified payment discrepancies; assisted in hiring three executive assistants for rental operations in Bali, Taiwan, and Japan.',
+      'Managed 2 short-term and 2 long-term rentals plus 2 additional short-term rentals across California, Nevada, and Ohio; handled 20+ monthly bookings per property with minimal supervision.',
+      'Managed P&L reporting for 4 properties, tracking rental revenue, operating expenses, mortgage payments, and client business expenses for tax preparation.',
+      'Oversaw property payments, procurement, utility bills, and quarterly property tax calculations and payments; coordinated cleaning, maintenance, pest control, and vendors.',
+      'Recovered vendor refunds and identified historical payment discrepancies to avoid unnecessary costs and potential penalties.',
+      'Assisted in hiring 3 executive assistants for rental operations in Bali, Taiwan, and Japan.',
       'Executive Business & Data Assistant: Prepared weekly and monthly performance reports and client-facing KPI presentations; maintained HubSpot and Salesforce records; conducted prospect research and lead generation with ZoomInfo and LinkedIn Sales Navigator.',
       'Executive Assistant | Venture Capital Partner: Managed complex calendars, inbox communications, meetings, and travel across time zones; drafted executive correspondence and professional bios; maintained CRM contacts and supported investor relations, deal flow, and financial analysis.',
     ],

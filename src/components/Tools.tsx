@@ -8,7 +8,7 @@ export function Tools() {
       className="scroll-mt-24 border-t border-line"
       id="tools"
     >
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-28">
         <SectionHeading {...sections.tools} headingId="tools-heading" />
 
         <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
