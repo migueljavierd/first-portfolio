@@ -45,7 +45,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-line bg-bg/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 lg:h-20 lg:px-10">
         <a
-          className="flex flex-col leading-none py-1.5"
+          className="flex flex-col leading-none py-2"
           href="#top"
         >
           <span className="font-serif text-lg tracking-tight text-ink sm:text-xl">

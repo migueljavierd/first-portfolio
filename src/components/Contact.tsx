@@ -19,7 +19,7 @@ export function Contact() {
             </p>
 
             <a
-              className="group mt-8 inline-flex max-w-full items-center gap-3 break-all font-serif text-[clamp(1.15rem,3.6vw,2.35rem)] leading-tight text-ink underline decoration-accent decoration-1 underline-offset-[6px] transition-colors hover:text-accent"
+              className="group mt-8 inline-flex max-w-full items-center gap-3 break-all font-serif text-[clamp(1.15rem,3.6vw,2.35rem)] leading-tight text-ink underline decoration-accent decoration-1 underline-offset-[6px] transition-colors hover:text-accent py-2"
               href={`mailto:${profile.email}`}
             >
               {profile.email}
@@ -35,7 +35,7 @@ export function Contact() {
                 </dt>
                 <dd className="mt-1.5 text-sm">
                   <a
-                    className="break-all text-ink underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+                    className="break-all text-ink underline decoration-border underline-offset-4 transition-colors hover:text-primary py-1 inline-block"
                     href={`mailto:${profile.email}`}
                   >
                     {profile.email}
@@ -56,7 +56,7 @@ export function Contact() {
                 </dt>
                 <dd className="mt-1.5 text-sm">
                   <a
-                    className="inline-flex items-center gap-2 text-ink underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+                    className="inline-flex items-center gap-2 text-ink underline decoration-border underline-offset-4 transition-colors hover:text-primary py-2"
                     download={assets.resumeFileName}
                     href={assets.resume}
                   >

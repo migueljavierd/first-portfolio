@@ -14,7 +14,7 @@ export function Footer() {
           {profile.role}
         </p>
         <a
-          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors hover:text-ink"
+          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors hover:text-ink py-2"
           href="#top"
         >
           Back to top
