@@ -1,11 +1,12 @@
 import { assets, hero, heroStats, profile } from '../data'
 import { ArrowDownIcon, ArrowRightIcon } from './Icons'
+import { Reveal } from './Reveal'
 
 export function Hero() {
   return (
     <section className="border-b border-line" id="top">
       <div className="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20 lg:px-10 lg:pt-24 lg:pb-16">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-center lg:gap-16">
+        <div className="hero-enter grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-center lg:gap-16">
           <div>
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
               <span className="text-ink">{profile.name}</span>
@@ -59,23 +60,25 @@ export function Hero() {
           </div>
         </div>
 
-        <dl className="mt-12 grid gap-6 border-t border-line pt-7 sm:grid-cols-3 sm:gap-8 lg:mt-16">
-          {heroStats.map((stat) => (
-            <div key={stat.label}>
-              <dt className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
-                {stat.label}
-              </dt>
-              <dd className="mt-2">
-                <span className="block font-serif text-2xl leading-tight text-ink">
-                  {stat.value}
-                </span>
-                <span className="mt-1 block text-sm leading-snug text-muted">
-                  {stat.detail}
-                </span>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <Reveal delay={140}>
+          <dl className="mt-12 grid gap-6 border-t border-line pt-7 sm:grid-cols-3 sm:gap-8 lg:mt-16">
+            {heroStats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
+                  {stat.label}
+                </dt>
+                <dd className="mt-2">
+                  <span className="block font-serif text-2xl leading-tight text-ink">
+                    {stat.value}
+                  </span>
+                  <span className="mt-1 block text-sm leading-snug text-muted">
+                    {stat.detail}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   )
