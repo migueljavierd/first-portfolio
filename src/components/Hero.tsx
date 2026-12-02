@@ -45,7 +45,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="mx-auto w-44 sm:w-52 lg:mx-0 lg:w-full lg:max-w-[260px]">
+          <Reveal className="portrait-reveal mx-auto w-44 sm:w-52 lg:mx-0 lg:w-full lg:max-w-[260px]" delay={100}>
             <img
               alt={`Portrait of ${profile.name}`}
               className="aspect-square w-full rounded-full border border-border bg-card object-cover shadow-sm"
@@ -57,25 +57,27 @@ export function Hero() {
             <p className="mt-4 text-center text-[10px] font-medium uppercase tracking-[0.16em] text-muted lg:text-left">
               {profile.location}
             </p>
-          </div>
+          </Reveal>
         </div>
 
         <Reveal delay={140}>
           <dl className="mt-12 grid gap-6 border-t border-line pt-7 sm:grid-cols-3 sm:gap-8 lg:mt-16">
-            {heroStats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
-                  {stat.label}
-                </dt>
-                <dd className="mt-2">
-                  <span className="block font-serif text-2xl leading-tight text-ink">
-                    {stat.value}
-                  </span>
-                  <span className="mt-1 block text-sm leading-snug text-muted">
-                    {stat.detail}
-                  </span>
-                </dd>
-              </div>
+            {heroStats.map((stat, index) => (
+              <Reveal key={stat.label} delay={index * 80}>
+                <div>
+                  <dt className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
+                    {stat.label}
+                  </dt>
+                  <dd className="mt-2">
+                    <span className="block font-serif text-2xl leading-tight text-ink">
+                      {stat.value}
+                    </span>
+                    <span className="mt-1 block text-sm leading-snug text-muted">
+                      {stat.detail}
+                    </span>
+                  </dd>
+                </div>
+              </Reveal>
             ))}
           </dl>
         </Reveal>

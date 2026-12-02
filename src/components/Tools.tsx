@@ -25,7 +25,7 @@ export function Tools() {
                   {group.tools.map((tool) => (
                     <li
                       key={tool}
-                      className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted"
+                      className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-ink"
                     >
                       {tool}
                     </li>

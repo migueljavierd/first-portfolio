@@ -17,7 +17,7 @@ export function Projects() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {projects.map((project, index) => (
             <Reveal key={project.title} delay={index * 45}>
-              <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
+              <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg">
                 <p className="text-[11px] font-medium tracking-[0.16em] text-accent">
                   {String(index + 1).padStart(2, '0')}
                 </p>
