@@ -5,9 +5,15 @@ type RevealProps = {
   children: ReactNode
   className?: string
   delay?: number
+  repeat?: boolean
 }
 
-export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
+export function Reveal({
+  children,
+  className = '',
+  delay = 0,
+  repeat = false,
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(
     () =>
@@ -35,15 +41,17 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true)
-          observer.disconnect()
+          if (!repeat) observer.disconnect()
+        } else if (repeat) {
+          setIsVisible(false)
         }
       },
-      { rootMargin: '0px 0px -40px 0px', threshold: 0.08 },
+      { rootMargin: '0px 0px -40px 0px', threshold: repeat ? 0.2 : 0.08 },
     )
 
     observer.observe(element)
     return () => observer.disconnect()
-  }, [])
+  }, [repeat])
 
   return (
     <div

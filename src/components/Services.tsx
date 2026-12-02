@@ -16,7 +16,12 @@ export function Services() {
 
         <div className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:gap-x-16 lg:gap-y-12">
           {services.map((service, index) => (
-            <Reveal key={service.title} delay={index * 45}>
+            <Reveal
+              key={service.title}
+              className="reveal-swivel"
+              delay={index * 45}
+              repeat
+            >
               <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
                 <p className="text-[11px] font-medium tracking-[0.16em] text-accent">
                   {String(index + 1).padStart(2, '0')}
