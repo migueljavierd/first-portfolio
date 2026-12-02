@@ -2,11 +2,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import {
+  isMotionPreference,
   isThemePreference,
+  MOTION_STORAGE_KEY,
   THEME_STORAGE_KEY,
   ThemeContext,
 } from './theme'
 import type {
+  MotionPreference,
   ResolvedTheme,
   ThemeContextValue,
   ThemePreference,
@@ -39,12 +42,39 @@ function getStoredTheme(): ThemePreference {
   }
 }
 
+function getSystemReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+}
+
+function getStoredMotion(): MotionPreference {
+  if (typeof window === 'undefined') {
+    return 'system'
+  }
+
+  try {
+    const stored = window.localStorage.getItem(MOTION_STORAGE_KEY)
+    return isMotionPreference(stored) ? stored : 'system'
+  } catch {
+    return 'system'
+  }
+}
+
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const [theme, setThemeState] = useState<ThemePreference>(getStoredTheme)
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme)
+  const [motionPreference, setMotionPreference] =
+    useState<MotionPreference>(getStoredMotion)
+  const [systemReducesMotion, setSystemReducesMotion] =
+    useState(getSystemReducedMotion)
 
   const resolvedTheme: ResolvedTheme =
     theme === 'system' ? systemTheme : theme
+  const motionEnabled =
+    motionPreference === 'on' ||
+    (motionPreference === 'system' && !systemReducesMotion)
 
   const setTheme = useCallback((nextTheme: ThemePreference) => {
     setThemeState(nextTheme)
@@ -56,15 +86,34 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     }
   }, [])
 
+  const toggleMotion = useCallback(() => {
+    const nextMotion: MotionPreference = motionEnabled ? 'off' : 'on'
+    setMotionPreference(nextMotion)
+
+    try {
+      window.localStorage.setItem(MOTION_STORAGE_KEY, nextMotion)
+    } catch {
+      // The selected motion preference still applies for this session.
+    }
+  }, [motionEnabled])
+
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     const handleChange = (event: MediaQueryListEvent) => {
       setSystemTheme(event.matches ? 'dark' : 'light')
     }
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      setSystemReducesMotion(event.matches)
+    }
 
     mediaQuery.addEventListener('change', handleChange)
-    return () => mediaQuery.removeEventListener('change', handleChange)
+    motionQuery.addEventListener('change', handleMotionChange)
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange)
+      motionQuery.removeEventListener('change', handleMotionChange)
+    }
   }, [])
 
   useEffect(() => {
@@ -80,12 +129,24 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   }, [resolvedTheme])
 
   useEffect(() => {
+    const root = document.documentElement
+    root.classList.toggle('motion-enabled', motionEnabled)
+    root.classList.toggle('motion-disabled', !motionEnabled)
+  }, [motionEnabled])
+
+  useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
-      if (event.key !== THEME_STORAGE_KEY) {
-        return
+      if (event.key === THEME_STORAGE_KEY) {
+        setThemeState(
+          isThemePreference(event.newValue) ? event.newValue : 'system',
+        )
       }
 
-      setThemeState(isThemePreference(event.newValue) ? event.newValue : 'system')
+      if (event.key === MOTION_STORAGE_KEY) {
+        setMotionPreference(
+          isMotionPreference(event.newValue) ? event.newValue : 'system',
+        )
+      }
     }
 
     window.addEventListener('storage', handleStorage)
@@ -93,8 +154,15 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   }, [])
 
   const value = useMemo<ThemeContextValue>(
-    () => ({ theme, resolvedTheme, setTheme }),
-    [theme, resolvedTheme, setTheme],
+    () => ({
+      theme,
+      resolvedTheme,
+      setTheme,
+      motionPreference,
+      motionEnabled,
+      toggleMotion,
+    }),
+    [theme, resolvedTheme, setTheme, motionPreference, motionEnabled, toggleMotion],
   )
 
   return <ThemeContext value={value}>{children}</ThemeContext>

@@ -21,14 +21,19 @@
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
-      // Resolve the saved theme before first paint to prevent a flash.
+      // Resolve saved appearance settings before first paint.
       ;(function () {
         var key = 'theme'
         var theme = 'system'
+        var motionPreference = 'system'
         try {
           var stored = window.localStorage.getItem(key)
           if (stored === 'light' || stored === 'dark' || stored === 'system') {
             theme = stored
+          }
+          var storedMotion = window.localStorage.getItem('motion')
+          if (storedMotion === 'on' || storedMotion === 'off' || storedMotion === 'system') {
+            motionPreference = storedMotion
           }
         } catch (error) {
           // Storage can be unavailable in private or restricted contexts.
@@ -40,6 +45,12 @@
         var root = document.documentElement
         root.classList.toggle('dark', isDark)
         root.style.colorScheme = isDark ? 'dark' : 'light'
+        var motionEnabled =
+          motionPreference === 'on' ||
+          (motionPreference === 'system' &&
+            !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+        root.classList.toggle('motion-enabled', motionEnabled)
+        root.classList.toggle('motion-disabled', !motionEnabled)
       })()
     </script>
   </head>

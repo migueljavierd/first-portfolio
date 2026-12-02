@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { navItems, profile } from '../data'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { CloseIcon, MenuIcon } from './Icons'
+import { MotionToggle } from './MotionToggle'
 import { ThemeToggle } from './ThemeToggle'
 
 const SECTION_IDS = navItems.map((item) => item.id)
@@ -29,7 +30,7 @@ export function Navbar() {
   }, [isMenuOpen])
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 768px)')
+    const desktopQuery = window.matchMedia('(min-width: 1024px)')
 
     const handleViewportChange = () => {
       if (desktopQuery.matches) {
@@ -43,12 +44,12 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 lg:h-20 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-5 sm:gap-4 sm:px-8 lg:h-20 lg:px-10">
         <a
           className="flex flex-col leading-none py-2"
           href="#top"
         >
-          <span className="font-serif text-lg tracking-tight text-ink sm:text-xl">
+          <span className="font-serif text-base tracking-tight text-ink sm:text-xl">
             {profile.name}
           </span>
           <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.18em] text-muted sm:block">
@@ -58,7 +59,7 @@ export function Navbar() {
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-6 lg:flex"
         >
           {navItems.map((item) => {
             const isActive = activeSection === item.id
@@ -80,14 +81,15 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
+          <MotionToggle />
           <button
             ref={menuButtonRef}
             aria-controls="mobile-navigation"
             aria-expanded={isMenuOpen}
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink md:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink sm:h-10 sm:w-10 lg:hidden"
             onClick={() => setIsMenuOpen((open) => !open)}
             type="button"
           >
@@ -102,7 +104,7 @@ export function Navbar() {
 
       {isMenuOpen ? (
         <div
-          className="border-t border-line bg-bg md:hidden"
+          className="border-t border-line bg-bg lg:hidden"
           id="mobile-navigation"
         >
           <nav

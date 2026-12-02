@@ -16,10 +16,7 @@ export function Reveal({
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(
-    () =>
-      typeof window === 'undefined' ||
-      !('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    () => typeof window === 'undefined' || !('IntersectionObserver' in window),
   )
 
   useEffect(() => {
@@ -29,11 +26,7 @@ export function Reveal({
       return
     }
 
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    )
-
-    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window)) {
       return
     }
 
